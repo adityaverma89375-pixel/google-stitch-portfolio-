@@ -1,1 +1,261 @@
-PLACEHOLDER
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Is Metacognition Really a Thing? — Aditya Verma</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230C447B'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='26' fill='white' text-anchor='middle'%3EAV%3C/text%3E%3C/svg%3E">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'backdrop-blue': '#7FA5CD',
+        'backdrop-periwinkle': '#A7BEDB',
+        'light-primary': '#0C447B',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2E5C94',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#505F77',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D1E0FD',
+        'light-on-secondary-container': '#0C1C31',
+        'light-tertiary': '#5F3C00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFEEDD',
+        'light-on-tertiary-container': '#2A1800',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-background': '#F9F9FE',
+        'light-on-background': '#1A1C1F',
+        'light-surface': '#F9F9FE',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F3F8',
+        'light-surface-container': '#EDEDF3',
+        'light-surface-container-high': '#E8E8ED',
+        'light-on-surface': '#1A1C1F',
+        'light-on-surface-variant': '#424750',
+        'light-outline': '#737781',
+        'light-outline-variant': '#C2C6D1',
+        'dark-primary': '#A5C8FF',
+        'dark-on-primary': '#00315E',
+        'dark-primary-container': '#2E5C94',
+        'dark-on-primary-container': '#BAD4FF',
+        'dark-secondary': '#B8C7E3',
+        'dark-on-secondary': '#223147',
+        'dark-secondary-container': '#3B4A61',
+        'dark-on-secondary-container': '#D4E3FF',
+        'dark-tertiary': '#F9BB67',
+        'dark-on-tertiary': '#452B00',
+        'dark-tertiary-container': '#7E5100',
+        'dark-on-tertiary-container': '#FFEEDD',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-background': '#111317',
+        'dark-on-background': '#E2E2E7',
+        'dark-surface': '#111317',
+        'dark-surface-container-lowest': '#0C0E12',
+        'dark-surface-container-low': '#1A1C1F',
+        'dark-surface-container': '#1E2024',
+        'dark-surface-container-high': '#282A2E',
+        'dark-on-surface': '#E2E2E7',
+        'dark-on-surface-variant': '#C2C6D1',
+        'dark-outline': '#8C919B',
+        'dark-outline-variant': '#424750',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Gelasio"', 'sans-serif'],
+        'quote': ['"La Belle Aurore"', 'sans-serif'],
+        'headline': ['"Gelasio"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '60px', letterSpacing: '0px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '0px', fontWeight: '600' }],
+        'display-md': ['40px', { lineHeight: '48px', letterSpacing: '0px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'quote-script': ['32px', { lineHeight: '48px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'quote-script-mobile': ['22px', { lineHeight: '34px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'headline-lg': ['30px', { lineHeight: '38px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['17px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '300ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Gelasio:wght@500;600&amp;family=La+Belle+Aurore&amp;family=Lato:wght@400;600;700&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+  <style>
+    html { scroll-behavior: smooth; }
+    .js .reveal { opacity: 0; filter: blur(14px); transition: opacity 0.9s ease-out, filter 0.9s ease-out; }
+    .js .reveal.is-visible { opacity: 1; filter: none; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .js .reveal { opacity: 1 !important; filter: none !important; transition: none !important; }
+    }
+    .bg-waves { position: fixed; inset: 0; z-index: 0; pointer-events: none; background-image: url("_%20(5).jpeg"); background-size: cover; background-position: center; background-repeat: no-repeat; }
+    .bg-waves::after { content: ""; position: absolute; inset: 0; background: rgba(255, 255, 255, 0.5); }
+    html { scroll-padding-top: 112px; }
+    a:focus-visible, button:focus-visible { outline: 2px solid #0C447B !important; outline-offset: 3px !important; }
+  </style>
+  <script>
+    document.documentElement.classList.add('js');
+  </script>
+</head>
+<body class="bg-light-surface-container-lowest text-light-on-background font-body antialiased">
+
+  <div aria-hidden="true" class="bg-waves"></div>
+
+  <div class="relative z-10 min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Main Scroll Content -->
+        <main id="top" class="w-full flex flex-col">
+
+      <article class="reveal w-full max-w-3xl mx-auto px-page-margin py-section flex flex-col gap-gutter-lg">
+        <header class="flex flex-col gap-gutter-sm">
+          <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Cognitive neuroscience</span>
+          <h1 class="font-headline text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">Is Metacognition Really a Thing?</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">By Aditya Verma</p>
+        </header>
+
+        <div class="flex flex-col gap-gutter-md font-body text-body-lg text-light-on-surface-variant text-pretty">
+          <p>Is Meta-cognition really a thing?? META-COGNITION!! a well known identity, I'm pretty sure that y'all must've heard about this term quite a few times, through social media, books, podcasts etc etc. but what does it actually mean??!! Many people online explain it as "the ability to think about your own thoughts" sounds pretty straightforward, right? Yes it does, but it isn't, so..let's break it down:</p>
+          <p>First of all, what is meta-cognition?, "thinking about your own thoughts" is pretty spot on but it's actually a lot more than that, think of meta-cognition, as a consultant sitting inside your brain, you tell your each and every thought to him and he re-thinks about it, and guides you what's the best pick.</p>
+          <p>BUT, WHO THIS CONSULTANT ACTUALLY IS??? if we dive deep it turns out that your brain have a separate optimized kind of real estate inside this skull. When you're just processing a raw thought, your neural and motor network does all the weight lifting, but the moment you start thinking about it or start analyzing it, the real estate (your prefrontal cortex) steps in.</p>
+          <p>before diving into that part, there's a catch, I've seen many creators advertising this as a "god gift" or a "superpower", and that's a complete lie, everyone YES EVERYONE can train his/her brain to this level, it's like training a muscle, a biological skill, every time you pause judging or re-evaluating your own logic, question a snap judgement, question your own thinking, congrats, you just trained and improved your cognitive abilities</p>
+          <p>Now, let's dive into the real estate (the prefrontal cortex) So, basically this mental real estate is divided into three sub tiers: The Executive Desk (The Prefrontal Cortex) The Error detection chain (The Anterior Cingulate Cortex) The feedback management system (The Reciprocal Neural Loops)</p>
+          <p>The Executive Desk This area acts like the consultant's main desk, it relentlessly analyze brain signals to compute a "confidence score" before you make any decision with a more scientific approach: this can be termed as meta-cognitive monitoring and control, and this primarily takes place in the lateral and anterior prefrontal cortex (aPFC / dlPFC) {the raw sensory inputs are handled by the posterior region} the aPFC performs second-order computations or calculations (evaluating the accuracy of your first-order actions) it serves as a native architecture to analyze the confidence score before you take your shot</p>
+          <p>The Error Detection Chain Have you ever experienced, catching a mistake right after making it?? that's your ACC firing an impulse called The Error related negativity wave (ERN) under 100Ms of messing up, resolving errors before your conscious mind even notice Performance Monitoring and Error Related Negativity Wave in Neuro-Biology when a person makes an error, the ACC fires constant electrical signals (ERNs) even before the conscious brain is aware of it. It detects conflict and signals to the rest of the brain, that a course correction or a pause in snap judgment is required.</p>
+          <p>The Feedback Management System the information flow inside your brain isn't uni-directional, your brain's Metacognitive circuits sends real time data and feedback again down the pathway to alter your strategy, focus or stop a bad decision with a scientific approach: Thalamocortical and Frontostriatal Loops. Metacognition cannot happen in isolation. The brain relies on bidirectional, "top to down" and "bottom to up" feedback loops. The lateral prefrontal cortex interacts closely with the ACC and subcortical structures. The lower regions pass up the raw prediction errors, and the higher order prefrontal tiers use those reciprocal loops to adjust cognitive control, tune focus, or alter behavior on subsequent tasks.</p>
+          <p>we can isolate distinct neural markers like ACC error-tracking and aPFC confidence modulation) that are structurally separate from basic motor execution networks, metacognition is a verifiable biological reality, not just internet hype or a "superpower" buzzword.</p>
+        </div>
+
+        <div class="pt-gutter-lg">
+          <a href="/" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-primary hover:underline">
+            <span data-design-text-token="label-lg">Back to portfolio</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          </a>
+        </div>
+      </article>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const tabs = document.querySelectorAll('.filter-tab');
+      const cards = document.querySelectorAll('.project-card');
+
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const filter = tab.getAttribute('data-filter');
+          tabs.forEach((t) => {
+            const active = t === tab;
+            t.setAttribute('aria-pressed', active ? 'true' : 'false');
+            if (active) {
+              t.className = 'filter-tab font-label text-label-lg text-light-primary underline underline-offset-4 transition-colors duration-state-change';
+            } else {
+              t.className = 'filter-tab font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change';
+            }
+          });
+
+          cards.forEach((card) => {
+            const cat = card.getAttribute('data-category');
+            if (filter === 'all' || cat === filter) {
+              card.classList.remove('hidden');
+            } else {
+              card.classList.add('hidden');
+            }
+          });
+        });
+      });
+
+      // Soft wipe on scroll
+      var pendingReveals = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+      function checkReveals() {
+        var limit = window.innerHeight * 0.88;
+        pendingReveals = pendingReveals.filter(function (el) {
+          if (el.getBoundingClientRect().top < limit) {
+            el.classList.add('is-visible');
+            return false;
+          }
+          return true;
+        });
+        if (!pendingReveals.length) {
+          window.removeEventListener('scroll', onRevealScroll);
+          window.removeEventListener('resize', onRevealScroll);
+        }
+      }
+      var revealTicking = false;
+      function onRevealScroll() {
+        if (revealTicking) return;
+        revealTicking = true;
+        window.requestAnimationFrame(function () {
+          revealTicking = false;
+          checkReveals();
+        });
+      }
+      window.addEventListener('scroll', onRevealScroll, { passive: true });
+      window.addEventListener('resize', onRevealScroll);
+      checkReveals();
+
+      // Keep anchor jumps clear of the sticky header
+      var siteHeader = document.querySelector('header');
+      function syncHeaderOffset() {
+        if (!siteHeader) return;
+        document.documentElement.style.scrollPaddingTop = (siteHeader.offsetHeight + 12) + 'px';
+      }
+      window.addEventListener('resize', syncHeaderOffset);
+      syncHeaderOffset();
+    })();
+  </script>
+
+
+</body></html>

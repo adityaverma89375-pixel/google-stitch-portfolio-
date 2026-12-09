@@ -134,11 +134,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
   <style>
     html { scroll-behavior: smooth; }
-    .js .reveal { clip-path: inset(0 100% 0 0); transition: clip-path 0.9s cubic-bezier(0.2, 0, 0, 1); }
-    .js .reveal.is-visible { clip-path: inset(0 0 0 0); }
+    .js .reveal { opacity: 0; filter: blur(14px); transition: opacity 0.9s ease-out, filter 0.9s ease-out; }
+    .js .reveal.is-visible { opacity: 1; filter: none; }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .js .reveal { clip-path: none !important; transition: none !important; }
+      .js .reveal { opacity: 1 !important; filter: none !important; transition: none !important; }
     }
     .bg-waves { position: fixed; inset: 0; z-index: 0; pointer-events: none; background-image: url("../_%20(5).jpeg"); background-size: cover; background-position: center; background-repeat: no-repeat; }
     .bg-waves::after { content: ""; position: absolute; inset: 0; background: rgba(255, 255, 255, 0.5); }

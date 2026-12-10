@@ -104,37 +104,27 @@ globalThis.tailwind.config = {
         </a>
         <h1 class="font-headline text-headline-lg-mobile sm:text-headline-lg text-light-on-surface text-balance">In Silico Variant Triage</h1>
         <p class="font-body text-body-lg text-light-on-surface-variant text-pretty">
-          Score a missense variant in the p53 DNA-binding domain. The page combines Grantham side-chain distance, structural context and DNA-interface proximity into one triage score.
+          Score a missense variant in the p53 DNA-binding domain. The score adds side-chain change, structural context and hotspot weight, and the page compares the five common hotspots side by side.
         </p>
       </header>
 
       <section class="reveal flex flex-col gap-gutter-lg">
         <h2 class="font-title text-title-lg text-light-on-surface">Variant</h2>
 
+        <div class="grid grid-cols-2 gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-sm">
+            <label for="position" class="font-body text-body-md text-light-on-surface">Residue position</label>
+            <input id="position" type="number" min="94" max="312" step="1" value="175" inputmode="numeric" class="w-full rounded-sm border-light-outline-variant bg-white text-light-on-surface font-mono text-mono-sm">
+          </div>
+          <div class="flex flex-col gap-gutter-sm">
+            <label for="wt-value" class="font-body text-body-md text-light-on-surface">Wild type</label>
+            <input id="wt-value" type="text" readonly value="Arg" class="w-full rounded-sm border-light-outline-variant bg-light-surface-container-low text-light-on-surface-variant font-mono text-mono-sm">
+          </div>
+        </div>
+
         <div class="flex flex-col gap-gutter-sm">
-          <label for="position" class="font-body text-body-md text-light-on-surface">Residue position</label>
-          <input id="position" type="number" min="94" max="312" step="1" value="175" inputmode="numeric" class="w-32 rounded-sm border-light-outline-variant bg-white text-light-on-surface font-mono text-mono-sm">
-          <span class="font-body text-body-sm text-light-on-surface-variant">Range 94 to 312, the p53 DNA-binding domain.</span>
-        </div>
-
-        <div class="grid grid-cols-2 gap-gutter-md">
-          <div class="flex flex-col gap-gutter-sm">
-            <label for="wt" class="font-body text-body-md text-light-on-surface">Wild type</label>
-            <select id="wt" class="rounded-sm border-light-outline-variant bg-white text-light-on-surface font-mono text-mono-sm"></select>
-          </div>
-          <div class="flex flex-col gap-gutter-sm">
-            <label for="mut" class="font-body text-body-md text-light-on-surface">Mutant</label>
-            <select id="mut" class="rounded-sm border-light-outline-variant bg-white text-light-on-surface font-mono text-mono-sm"></select>
-          </div>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-gutter-md font-label text-label-lg">
-          <span class="text-light-on-surface-variant">Hotspots</span>
-          <button type="button" data-variant="175,R,H" class="text-light-primary hover:underline">R175H</button>
-          <button type="button" data-variant="245,G,S" class="text-light-primary hover:underline">G245S</button>
-          <button type="button" data-variant="248,R,Q" class="text-light-primary hover:underline">R248Q</button>
-          <button type="button" data-variant="273,R,H" class="text-light-primary hover:underline">R273H</button>
-          <button type="button" data-variant="282,R,W" class="text-light-primary hover:underline">R282W</button>
+          <label for="mut" class="font-body text-body-md text-light-on-surface">Mutant</label>
+          <select id="mut" class="w-full rounded-sm border-light-outline-variant bg-white text-light-on-surface font-mono text-mono-sm"></select>
         </div>
 
         <p id="note" class="font-body text-body-sm text-light-error" role="status"></p>
@@ -152,6 +142,24 @@ globalThis.tailwind.config = {
           <div id="score-bar" class="bar h-full bg-light-primary" style="width:0%"></div>
         </div>
 
+        <div class="flex flex-col gap-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <span class="font-body text-body-sm text-light-on-surface-variant w-36 shrink-0">Side-chain change</span>
+            <div class="h-1 flex-1 bg-light-surface-container overflow-hidden"><div id="bar-grantham" class="bar h-full bg-light-primary" style="width:0%"></div></div>
+            <span id="val-grantham" class="font-mono text-mono-sm text-light-on-surface w-20 text-right shrink-0">0 / 35</span>
+          </div>
+          <div class="flex items-center gap-gutter-md">
+            <span class="font-body text-body-sm text-light-on-surface-variant w-36 shrink-0">Structural context</span>
+            <div class="h-1 flex-1 bg-light-surface-container overflow-hidden"><div id="bar-context" class="bar h-full bg-light-primary" style="width:0%"></div></div>
+            <span id="val-context" class="font-mono text-mono-sm text-light-on-surface w-20 text-right shrink-0">0 / 40</span>
+          </div>
+          <div class="flex items-center gap-gutter-md">
+            <span class="font-body text-body-sm text-light-on-surface-variant w-36 shrink-0">Hotspot weight</span>
+            <div class="h-1 flex-1 bg-light-surface-container overflow-hidden"><div id="bar-hotspot" class="bar h-full bg-light-primary" style="width:0%"></div></div>
+            <span id="val-hotspot" class="font-mono text-mono-sm text-light-on-surface w-20 text-right shrink-0">0 / 25</span>
+          </div>
+        </div>
+
         <dl class="grid grid-cols-2 gap-gutter-lg">
           <div class="flex flex-col gap-gutter-xs">
             <dt class="font-body text-body-sm text-light-on-surface-variant">Grantham distance</dt>
@@ -161,31 +169,19 @@ globalThis.tailwind.config = {
             <dt class="font-body text-body-sm text-light-on-surface-variant">Structural context</dt>
             <dd id="context" class="font-body text-body-md text-light-on-surface">Distal</dd>
           </div>
-          <div class="flex flex-col gap-gutter-xs">
-            <dt class="font-body text-body-sm text-light-on-surface-variant">Hotspot</dt>
-            <dd id="hotspot" class="font-body text-body-md text-light-on-surface">No</dd>
-          </div>
         </dl>
 
-        <div class="flex flex-col gap-gutter-md">
-          <div class="flex items-center gap-gutter-md">
-            <span class="font-body text-body-sm text-light-on-surface-variant w-32 shrink-0">Side-chain change</span>
-            <div class="h-1 flex-1 bg-light-surface-container overflow-hidden"><div id="bar-grantham" class="bar h-full bg-light-primary" style="width:0%"></div></div>
-            <span id="val-grantham" class="font-mono text-mono-sm text-light-on-surface w-8 text-right">0</span>
-          </div>
-          <div class="flex items-center gap-gutter-md">
-            <span class="font-body text-body-sm text-light-on-surface-variant w-32 shrink-0">Structural context</span>
-            <div class="h-1 flex-1 bg-light-surface-container overflow-hidden"><div id="bar-context" class="bar h-full bg-light-primary" style="width:0%"></div></div>
-            <span id="val-context" class="font-mono text-mono-sm text-light-on-surface w-8 text-right">0</span>
-          </div>
-          <div class="flex items-center gap-gutter-md">
-            <span class="font-body text-body-sm text-light-on-surface-variant w-32 shrink-0">Hotspot weight</span>
-            <div class="h-1 flex-1 bg-light-surface-container overflow-hidden"><div id="bar-hotspot" class="bar h-full bg-light-primary" style="width:0%"></div></div>
-            <span id="val-hotspot" class="font-mono text-mono-sm text-light-on-surface w-8 text-right">0</span>
-          </div>
-        </div>
-
         <p id="reading" class="font-body text-body-md text-light-on-surface-variant text-pretty"></p>
+
+        <p class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+          Scale: side-chain change 0 to 35 points, from the Grantham distance over 215. Structural context 0 to 40 points: direct DNA contact 40, zinc ligand 40, zinc-loop shell 32, DNA-interface shell 28, distal 8. Hotspot weight 25 points for a known hotspot, otherwise 0. High is 60 and above, moderate 35 to 59, low below 35.
+        </p>
+      </section>
+
+      <section class="reveal flex flex-col gap-gutter-lg">
+        <h2 class="font-title text-title-lg text-light-on-surface">Hotspot comparison</h2>
+        <div id="compare" class="flex flex-col gap-gutter-sm"></div>
+        <p class="font-body text-body-sm text-light-on-surface-variant">Select a row to load that variant.</p>
       </section>
 
       <p class="reveal font-body text-body-sm text-light-on-surface-variant text-pretty">
@@ -227,10 +223,25 @@ globalThis.tailwind.config = {
         [177,101,61,147,128,148,88,184,61,40,37,215,115,130,174,110,181,152,67,0]
       ];
 
+      const DBD = 'SSSVPSQKTYQGSYGFRLGFLHSGTAKSVTCTYSPALNKMFCQLAKTCPVQLWVDSTPPPGTRVRAMAIYKQSQHMTEVVRRCPHHERCSDSDGLAPPQHLIRVEGNLRVEYLDDRNTFRHSVVVPYEPPEVGSDCTTIHYNYMCNSSCMGGMNRRPILTIITLEDSSGNLLGRNSFEVRVCACPGRDRRTEEENLRKKGEPHHELPPGSTKRALPNNT';
+      const START = 94;
+      const END = 312;
+
       const CONTACT = [120, 241, 248, 273, 276, 277, 280, 283];
       const ZINC = [176, 179, 238, 242];
       const HOTSPOTS = [175, 245, 248, 249, 273, 282];
       const MAX_GRANTHAM = 215;
+      const SIDE_MAX = 35;
+      const CONTEXT_MAX = 40;
+      const HOTSPOT_MAX = 25;
+
+      const PRESETS = [
+        { position: 175, wt: 'Arg', mut: 'His', label: 'R175H' },
+        { position: 245, wt: 'Gly', mut: 'Ser', label: 'G245S' },
+        { position: 248, wt: 'Arg', mut: 'Gln', label: 'R248Q' },
+        { position: 273, wt: 'Arg', mut: 'His', label: 'R273H' },
+        { position: 282, wt: 'Arg', mut: 'Trp', label: 'R282W' }
+      ];
 
       const el = (id) => document.getElementById(id);
 
@@ -242,10 +253,15 @@ globalThis.tailwind.config = {
           node.appendChild(opt);
         });
       }
-      fillSelect(el('wt'));
       fillSelect(el('mut'));
-      el('wt').value = 'Arg';
       el('mut').value = 'His';
+
+      const ONE_TO_THREE = { A: 'Ala', R: 'Arg', N: 'Asn', D: 'Asp', C: 'Cys', Q: 'Gln', E: 'Glu', G: 'Gly', H: 'His', I: 'Ile', L: 'Leu', K: 'Lys', M: 'Met', F: 'Phe', P: 'Pro', S: 'Ser', T: 'Thr', W: 'Trp', Y: 'Tyr', V: 'Val' };
+
+      function wildTypeAt(position) {
+        if (position < START || position > END) return null;
+        return ONE_TO_THREE[DBD.charAt(position - START)] || null;
+      }
 
       function nearest(position, list) {
         let best = Infinity;
@@ -257,71 +273,114 @@ globalThis.tailwind.config = {
       }
 
       function contextOf(position) {
-        if (CONTACT.indexOf(position) !== -1) return { points: 45, label: 'Direct DNA contact' };
-        if (ZINC.indexOf(position) !== -1) return { points: 36, label: 'Zinc-site ligand' };
+        if (CONTACT.indexOf(position) !== -1) return { points: 40, label: 'Direct DNA contact' };
+        if (ZINC.indexOf(position) !== -1) return { points: 40, label: 'Zinc ligand' };
         if (nearest(position, CONTACT) <= 4) return { points: 28, label: 'DNA-interface shell' };
-        if (nearest(position, ZINC) <= 4) return { points: 24, label: 'Zinc-loop shell' };
-        return { points: 10, label: 'Distal or buried core' };
+        if (nearest(position, ZINC) <= 4) return { points: 32, label: 'Zinc-loop shell' };
+        return { points: 8, label: 'Distal or buried core' };
+      }
+
+      function tierOf(score) {
+        if (score >= 60) return 'High';
+        if (score >= 35) return 'Moderate';
+        return 'Low';
+      }
+
+      function scoreVariant(position, wt, mut) {
+        const inDomain = position >= START && position <= END;
+        if (!inDomain || !wt) {
+          return { valid: false, score: 0, tier: '—', grantham: 0, side: 0, context: { points: 0, label: 'Outside the domain' }, hotspot: 0 };
+        }
+        if (wt === mut) {
+          return { valid: false, same: true, score: 0, tier: '—', grantham: 0, side: 0, context: contextOf(position), hotspot: 0 };
+        }
+        const grantham = MATRIX[AA.indexOf(wt)][AA.indexOf(mut)];
+        const side = (grantham / MAX_GRANTHAM) * SIDE_MAX;
+        const context = contextOf(position);
+        const hotspot = HOTSPOTS.indexOf(position) !== -1 ? HOTSPOT_MAX : 0;
+        const score = Math.min(100, Math.round(side + context.points + hotspot));
+        return { valid: true, score, tier: tierOf(score), grantham, side, context, hotspot };
+      }
+
+      function readingFor(r) {
+        if (!r.valid) {
+          if (r.same) return 'The mutant matches the wild type. Choose a different residue.';
+          return 'This position is outside the p53 DNA-binding domain (94 to 312).';
+        }
+        if (r.tier === 'High') return 'Strong structural or interface disruption. Rank this variant first and check it against curated clinical data.';
+        if (r.tier === 'Moderate') return 'A measurable side-chain change, or a position close to the DNA interface. Put it in the secondary list.';
+        return 'A conservative side-chain change outside the interface. Treat the signal as weak.';
+      }
+
+      function renderCompare(current) {
+        const wrap = el('compare');
+        wrap.innerHTML = '';
+        PRESETS.forEach((preset) => {
+          const r = scoreVariant(preset.position, preset.wt, preset.mut);
+          const active = current.position === preset.position && current.mut === preset.mut;
+          const row = document.createElement('button');
+          row.type = 'button';
+          row.className = 'grid grid-cols-[1fr_auto_auto] items-baseline gap-gutter-md text-left w-full py-gutter-xs';
+          row.setAttribute('data-position', String(preset.position));
+          row.setAttribute('data-mut', preset.mut);
+          row.setAttribute('aria-pressed', active ? 'true' : 'false');
+
+          const name = document.createElement('span');
+          name.className = 'font-title text-title-md ' + (active ? 'text-light-primary underline underline-offset-4' : 'text-light-on-surface');
+          name.textContent = preset.label;
+
+          const score = document.createElement('span');
+          score.className = 'font-mono text-mono-sm text-light-on-surface-variant text-right';
+          score.textContent = r.score + ' / 100';
+
+          const tier = document.createElement('span');
+          tier.className = 'font-body text-body-sm w-20 text-right ' + (r.tier === 'High' ? 'text-light-primary' : 'text-light-on-surface-variant');
+          tier.textContent = r.tier;
+
+          row.appendChild(name);
+          row.appendChild(score);
+          row.appendChild(tier);
+          wrap.appendChild(row);
+        });
       }
 
       function update() {
         const position = Number(el('position').value);
-        const wt = el('wt').value;
+        const wt = wildTypeAt(position);
         const mut = el('mut').value;
         const note = el('note');
 
-        const inDomain = position >= 94 && position <= 312;
-        note.textContent = inDomain ? '' : 'This position is outside the p53 DNA-binding domain (94 to 312). The structural term is not meaningful.';
+        el('wt-value').value = wt || '—';
 
-        const grantham = MATRIX[AA.indexOf(wt)][AA.indexOf(mut)];
-        const ctx = contextOf(inDomain ? position : 200);
-        const hotspot = inDomain && HOTSPOTS.indexOf(position) !== -1;
-        const hotspotPoints = hotspot ? 10 : 0;
+        const r = scoreVariant(position, wt, mut);
+        note.textContent = r.valid ? '' : (r.same ? 'The mutant matches the wild type.' : 'Position outside 94 to 312.');
 
-        const sideChainPoints = (grantham / MAX_GRANTHAM) * 60;
-        const score = Math.min(100, Math.round(sideChainPoints + ctx.points + hotspotPoints));
+        el('score').textContent = r.score + ' / 100';
+        el('tier').textContent = r.tier;
+        el('score-bar').style.width = r.score + '%';
+        el('grantham').textContent = String(r.grantham);
+        el('context').textContent = r.context.label;
+        el('reading').textContent = readingFor(r);
 
-        let tier = 'Low';
-        let reading = 'A conservative side-chain change outside the interface. Treat the signal as weak.';
-        if (score >= 65) {
-          tier = 'High';
-          reading = 'Strong structural or interface disruption. Rank this variant first in the triage list and check it against curated clinical data.';
-        } else if (score >= 40) {
-          tier = 'Moderate';
-          reading = 'A measurable side-chain change, or a position close to the DNA interface. Put it in the secondary triage list.';
-        }
-        el('tier').textContent = tier;
+        el('bar-grantham').style.width = Math.round((r.side / SIDE_MAX) * 100) + '%';
+        el('bar-context').style.width = Math.round((r.context.points / CONTEXT_MAX) * 100) + '%';
+        el('bar-hotspot').style.width = Math.round((r.hotspot / HOTSPOT_MAX) * 100) + '%';
+        el('val-grantham').textContent = r.side.toFixed(1) + ' / ' + SIDE_MAX;
+        el('val-context').textContent = r.context.points + ' / ' + CONTEXT_MAX;
+        el('val-hotspot').textContent = r.hotspot + ' / ' + HOTSPOT_MAX;
 
-        el('score').textContent = score + ' / 100';
-        el('score-bar').style.width = score + '%';
-        el('grantham').textContent = String(grantham);
-        el('context').textContent = ctx.label;
-        el('hotspot').textContent = hotspot ? 'Yes' : 'No';
-        el('reading').textContent = reading;
-
-        el('bar-grantham').style.width = Math.round((sideChainPoints / 60) * 100) + '%';
-        el('bar-context').style.width = Math.round((ctx.points / 45) * 100) + '%';
-        el('bar-hotspot').style.width = Math.round((hotspotPoints / 10) * 100) + '%';
-        el('val-grantham').textContent = Math.round(sideChainPoints);
-        el('val-context').textContent = ctx.points;
-        el('val-hotspot').textContent = hotspotPoints;
+        renderCompare({ position, mut });
       }
 
-      ['position', 'wt', 'mut'].forEach((id) => {
-        el(id).addEventListener('input', update);
-        el(id).addEventListener('change', update);
-      });
+      el('position').addEventListener('input', update);
+      el('mut').addEventListener('change', update);
 
-      const ONE_TO_THREE = { A: 'Ala', R: 'Arg', N: 'Asn', D: 'Asp', C: 'Cys', Q: 'Gln', E: 'Glu', G: 'Gly', H: 'His', I: 'Ile', L: 'Leu', K: 'Lys', M: 'Met', F: 'Phe', P: 'Pro', S: 'Ser', T: 'Thr', W: 'Trp', Y: 'Tyr', V: 'Val' };
-
-      document.querySelectorAll('[data-variant]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const parts = btn.getAttribute('data-variant').split(',');
-          el('position').value = parts[0];
-          el('wt').value = ONE_TO_THREE[parts[1]];
-          el('mut').value = ONE_TO_THREE[parts[2]];
-          update();
-        });
+      el('compare').addEventListener('click', (event) => {
+        const row = event.target.closest('button[data-position]');
+        if (!row) return;
+        el('position').value = row.getAttribute('data-position');
+        el('mut').value = row.getAttribute('data-mut');
+        update();
       });
 
       update();

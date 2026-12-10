@@ -85,7 +85,7 @@ globalThis.tailwind.config = {
     }
     .bg-waves { position: fixed; inset: 0; z-index: 0; pointer-events: none; background-image: url("_%20(5).jpeg"); background-size: cover; background-position: center; background-repeat: no-repeat; }
     .bg-waves::after { content: ""; position: absolute; inset: 0; background: rgba(255, 255, 255, 0.82); }
-    a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid #0C447B !important; outline-offset: 3px !important; }
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid #0C447B !important; outline-offset: 3px !important; }
     input[type="range"] { accent-color: #0C447B; width: 100%; }
     .bar { transition: width 0.4s cubic-bezier(0.2, 0, 0, 1); }
   </style>
@@ -105,7 +105,7 @@ globalThis.tailwind.config = {
         </a>
         <h1 class="font-headline text-headline-lg-mobile sm:text-headline-lg text-light-on-surface text-balance">Metabolic Pathway Simulator</h1>
         <p class="font-body text-body-lg text-light-on-surface-variant text-pretty">
-          Set the substrate, the oxygen level and the enzyme activity. The page computes glycolysis, pyruvate oxidation, the Krebs cycle, the ATP yield and the lactate share with Michaelis-Menten kinetics.
+          Set the substrate, the oxygen level and the enzyme activity. The page computes glycolysis, pyruvate oxidation, the Krebs cycle, lactate production and the effective ATP yield with Michaelis-Menten kinetics.
         </p>
       </header>
 
@@ -160,6 +160,14 @@ globalThis.tailwind.config = {
           <input id="cs" type="range" min="10" max="150" step="5" value="100">
         </div>
 
+        <div class="flex flex-col gap-gutter-sm">
+          <label for="shuttle" class="font-body text-body-md text-light-on-surface">NADH shuttle</label>
+          <select id="shuttle" class="rounded-sm border-light-outline-variant bg-white text-light-on-surface font-body text-body-sm">
+            <option value="malate">Malate-aspartate, 2.5 ATP per NADH</option>
+            <option value="g3p">Glycerol-3-phosphate, 1.5 ATP per NADH</option>
+          </select>
+        </div>
+
         <div class="flex flex-wrap items-center gap-gutter-md font-label text-label-lg">
           <span class="text-light-on-surface-variant">Try</span>
           <button type="button" data-preset="resting" class="text-light-primary hover:underline">Resting cell</button>
@@ -175,37 +183,46 @@ globalThis.tailwind.config = {
         <dl class="grid grid-cols-2 gap-gutter-lg">
           <div class="flex flex-col gap-gutter-xs">
             <dt class="font-body text-body-sm text-light-on-surface-variant">Glycolytic flux</dt>
-            <dd id="m-glyc" class="font-headline text-headline-md text-light-primary">100%</dd>
+            <dd id="m-glyc" class="font-headline text-headline-md text-light-primary">40%</dd>
           </div>
           <div class="flex flex-col gap-gutter-xs">
             <dt class="font-body text-body-sm text-light-on-surface-variant">Krebs flux</dt>
-            <dd id="m-krebs" class="font-headline text-headline-md text-light-primary">97%</dd>
+            <dd id="m-krebs" class="font-headline text-headline-md text-light-primary">40%</dd>
           </div>
           <div class="flex flex-col gap-gutter-xs">
-            <dt class="font-body text-body-sm text-light-on-surface-variant">ATP per glucose</dt>
-            <dd id="m-atp" class="font-headline text-headline-md text-light-primary">31.1</dd>
+            <dt class="font-body text-body-sm text-light-on-surface-variant">Effective ATP per glucose</dt>
+            <dd id="m-atp" class="font-headline text-headline-md text-light-primary">26.8</dd>
           </div>
           <div class="flex flex-col gap-gutter-xs">
             <dt class="font-body text-body-sm text-light-on-surface-variant">Lactate share</dt>
-            <dd id="m-lactate" class="font-headline text-headline-md text-light-primary">3%</dd>
+            <dd id="m-lactate" class="font-headline text-headline-md text-light-primary">0%</dd>
           </div>
         </dl>
+
+        <p class="font-body text-body-sm text-light-on-surface-variant">
+          Theoretical maximum: 32.0 ATP per glucose, at 2.5 ATP per NADH and 1.5 ATP per FADH2. The effective value is lower because of proton leak, the NADH shuttle and ATP transport.
+        </p>
 
         <div class="flex flex-col gap-gutter-md">
           <div class="flex items-center gap-gutter-md">
             <span class="font-body text-body-sm text-light-on-surface-variant w-32 shrink-0">Glycolysis</span>
-            <div class="h-1 flex-1 bg-light-surface-container overflow-hidden"><div id="bar-glyc" class="bar h-full bg-light-primary" style="width:100%"></div></div>
-            <span id="v-glyc" class="font-mono text-mono-sm text-light-on-surface w-12 text-right">100%</span>
+            <div class="h-1 flex-1 bg-light-surface-container overflow-hidden"><div id="bar-glyc" class="bar h-full bg-light-primary" style="width:40%"></div></div>
+            <span id="v-glyc" class="font-mono text-mono-sm text-light-on-surface w-12 text-right">40%</span>
           </div>
           <div class="flex items-center gap-gutter-md">
             <span class="font-body text-body-sm text-light-on-surface-variant w-32 shrink-0">Pyruvate oxidation</span>
-            <div class="h-1 flex-1 bg-light-surface-container overflow-hidden"><div id="bar-pdh" class="bar h-full bg-light-primary" style="width:97%"></div></div>
-            <span id="v-pdh" class="font-mono text-mono-sm text-light-on-surface w-12 text-right">97%</span>
+            <div class="h-1 flex-1 bg-light-surface-container overflow-hidden"><div id="bar-pdh" class="bar h-full bg-light-primary" style="width:40%"></div></div>
+            <span id="v-pdh" class="font-mono text-mono-sm text-light-on-surface w-12 text-right">40%</span>
           </div>
           <div class="flex items-center gap-gutter-md">
             <span class="font-body text-body-sm text-light-on-surface-variant w-32 shrink-0">Krebs cycle</span>
-            <div class="h-1 flex-1 bg-light-surface-container overflow-hidden"><div id="bar-krebs" class="bar h-full bg-light-primary" style="width:97%"></div></div>
-            <span id="v-krebs" class="font-mono text-mono-sm text-light-on-surface w-12 text-right">97%</span>
+            <div class="h-1 flex-1 bg-light-surface-container overflow-hidden"><div id="bar-krebs" class="bar h-full bg-light-primary" style="width:40%"></div></div>
+            <span id="v-krebs" class="font-mono text-mono-sm text-light-on-surface w-12 text-right">40%</span>
+          </div>
+          <div class="flex items-center gap-gutter-md">
+            <span class="font-body text-body-sm text-light-on-surface-variant w-32 shrink-0">Lactate</span>
+            <div class="h-1 flex-1 bg-light-surface-container overflow-hidden"><div id="bar-lactate" class="bar h-full bg-light-outline" style="width:0%"></div></div>
+            <span id="v-lactate" class="font-mono text-mono-sm text-light-on-surface w-12 text-right">0%</span>
           </div>
         </div>
       </section>
@@ -213,8 +230,9 @@ globalThis.tailwind.config = {
       <section class="reveal flex flex-col gap-gutter-lg">
         <h2 class="font-title text-title-lg text-light-on-surface">ATP per glucose</h2>
         <div id="breakdown" class="flex flex-col gap-gutter-md"></div>
+        <p id="total-line" class="font-title text-title-md text-light-on-surface">Effective yield 26.8 ATP, from a theoretical maximum of 32.0.</p>
         <p class="font-body text-body-sm text-light-on-surface-variant text-pretty">
-          Two ATP come from glycolysis, two from the Krebs cycle as GTP. NADH counts as 2.5 ATP and FADH2 as 1.5 ATP. The maximum is 32 ATP per glucose.
+          Two ATP come from glycolysis and two from the Krebs cycle as GTP. The oxidative part loses 15% of its ATP to proton leak, one ATP per glucose to ATP transport, and two ATP when the glycerol-3-phosphate shuttle carries the cytosolic NADH.
         </p>
       </section>
 
@@ -234,10 +252,15 @@ globalThis.tailwind.config = {
   <script>
     (function () {
       const ids = ['glucose', 'oxygen', 'hexokinase', 'pfk', 'pdh', 'cs'];
-      const defaults = { glucose: 8, oxygen: 100, hexokinase: 100, pfk: 100, pdh: 100, cs: 100 };
+      const defaults = { glucose: 8, oxygen: 100, hexokinase: 100, pfk: 100, pdh: 100, cs: 100, shuttle: 'malate' };
       const KM_GLUCOSE = 2;
       const KM_OXYGEN = 3;
-      const ATPS = [
+      const MAX_FLUX = 2.0;
+      const LEAK_FRACTION = 0.15;
+      const OXIDATIVE_ATP = 28;
+      const TRANSPORT_ATP = 1;
+      const SHUTTLE_LOSS = 2;
+      const SOURCES = [
         { label: 'Glycolysis, substrate level', value: 2 },
         { label: 'Glycolysis, NADH', value: 5 },
         { label: 'Pyruvate oxidation, NADH', value: 5 },
@@ -252,6 +275,7 @@ globalThis.tailwind.config = {
       function read() {
         const v = {};
         ids.forEach((id) => { v[id] = Number(el(id).value); });
+        v.shuttle = el('shuttle').value;
         return v;
       }
 
@@ -259,39 +283,48 @@ globalThis.tailwind.config = {
         const glucoseSat = v.glucose / (v.glucose + KM_GLUCOSE);
         const glycolytic = glucoseSat * (v.hexokinase / 100) * (v.pfk / 100);
         const oxygenSat = v.oxygen / (v.oxygen + KM_OXYGEN);
-        const aerobic = clamp(oxygenSat * (v.pdh / 100) * (v.cs / 100), 0, 1);
-        const glycolyticPct = clamp((glycolytic / 0.8) * 100, 0, 100);
-        const pyruvateOx = clamp(glycolyticPct * clamp(oxygenSat * (v.pdh / 100), 0, 1.2), 0, 100);
-        const krebsPct = clamp(glycolyticPct * aerobic, 0, 100);
-        const atpPerGlucose = 2 + 30 * aerobic;
-        const lactateShare = (1 - aerobic) * 100;
-        return { glycolyticPct, pyruvateOx, krebsPct, atpPerGlucose, lactateShare, aerobic };
+        const pdhCapacity = oxygenSat * (v.pdh / 100);
+        const csCapacity = v.cs / 100;
+        const capacity = Math.min(pdhCapacity, csCapacity);
+        const oxidized = glycolytic > 0 ? clamp(capacity / glycolytic, 0, 1) : 0;
+        const glycolyticPct = clamp((glycolytic / MAX_FLUX) * 100, 0, 100);
+        const pyruvatePct = clamp(glycolyticPct * clamp(pdhCapacity / glycolytic, 0, 1), 0, 100);
+        const krebsPct = glycolyticPct * oxidized;
+        const lactateShare = (1 - oxidized) * 100;
+        const shuttleLoss = v.shuttle === 'g3p' ? SHUTTLE_LOSS : 0;
+        const leak = OXIDATIVE_ATP * LEAK_FRACTION;
+        const effective = 2 + oxidized * (30 - leak - TRANSPORT_ATP - shuttleLoss);
+        return { glycolyticPct, pyruvatePct, krebsPct, lactateShare, effective, oxidized, leak, shuttleLoss };
       }
 
-      function renderBreakdown(aerobic) {
+      function addRow(container, label, value, max, muted) {
+        const row = document.createElement('div');
+        row.className = 'flex items-center gap-gutter-md';
+        const name = document.createElement('span');
+        name.className = 'font-body text-body-sm text-light-on-surface-variant w-40 sm:w-48 shrink-0';
+        name.textContent = label;
+        const track = document.createElement('div');
+        track.className = 'h-1 flex-1 bg-light-surface-container overflow-hidden';
+        const fill = document.createElement('div');
+        fill.className = 'bar h-full ' + (muted ? 'bg-light-outline' : 'bg-light-primary');
+        fill.style.width = Math.round((Math.abs(value) / max) * 100) + '%';
+        track.appendChild(fill);
+        const amount = document.createElement('span');
+        amount.className = 'font-mono text-mono-sm text-light-on-surface w-20 text-right shrink-0 whitespace-nowrap';
+        amount.textContent = (value < 0 ? '−' : '') + Math.abs(value).toFixed(1) + ' ATP';
+        row.appendChild(name);
+        row.appendChild(track);
+        row.appendChild(amount);
+        container.appendChild(row);
+      }
+
+      function renderBreakdown(r) {
         const wrap = el('breakdown');
         wrap.innerHTML = '';
-        ATPS.forEach((item) => {
-          const shown = item.value * aerobic;
-          const row = document.createElement('div');
-          row.className = 'flex items-center gap-gutter-md';
-          const label = document.createElement('span');
-          label.className = 'font-body text-body-sm text-light-on-surface-variant w-40 sm:w-48 shrink-0';
-          label.textContent = item.label;
-          const track = document.createElement('div');
-          track.className = 'h-1 flex-1 bg-light-surface-container overflow-hidden';
-          const fill = document.createElement('div');
-          fill.className = 'bar h-full bg-light-primary';
-          fill.style.width = Math.round((shown / 15) * 100) + '%';
-          track.appendChild(fill);
-          const value = document.createElement('span');
-          value.className = 'font-mono text-mono-sm text-light-on-surface w-20 text-right shrink-0 whitespace-nowrap';
-          value.textContent = shown.toFixed(1) + ' ATP';
-          row.appendChild(label);
-          row.appendChild(track);
-          row.appendChild(value);
-          wrap.appendChild(row);
-        });
+        SOURCES.forEach((item) => addRow(wrap, item.label, item.value * r.oxidized, 15, false));
+        if (r.shuttleLoss > 0) addRow(wrap, 'Glycerol-3-phosphate shuttle', -r.shuttleLoss * r.oxidized, 15, true);
+        addRow(wrap, 'Proton leak', -r.leak * r.oxidized, 15, true);
+        addRow(wrap, 'ATP transport', -TRANSPORT_ATP * r.oxidized, 15, true);
       }
 
       function update() {
@@ -306,34 +339,40 @@ globalThis.tailwind.config = {
 
         el('m-glyc').textContent = Math.round(r.glycolyticPct) + '%';
         el('m-krebs').textContent = Math.round(r.krebsPct) + '%';
-        el('m-atp').textContent = r.atpPerGlucose.toFixed(1);
+        el('m-atp').textContent = r.effective.toFixed(1);
         el('m-lactate').textContent = Math.round(r.lactateShare) + '%';
 
         el('bar-glyc').style.width = r.glycolyticPct + '%';
-        el('bar-pdh').style.width = r.pyruvateOx + '%';
+        el('bar-pdh').style.width = r.pyruvatePct + '%';
         el('bar-krebs').style.width = r.krebsPct + '%';
+        el('bar-lactate').style.width = r.lactateShare + '%';
         el('v-glyc').textContent = Math.round(r.glycolyticPct) + '%';
-        el('v-pdh').textContent = Math.round(r.pyruvateOx) + '%';
+        el('v-pdh').textContent = Math.round(r.pyruvatePct) + '%';
         el('v-krebs').textContent = Math.round(r.krebsPct) + '%';
+        el('v-lactate').textContent = Math.round(r.lactateShare) + '%';
 
-        renderBreakdown(r.aerobic);
+        el('total-line').textContent = 'Effective yield ' + r.effective.toFixed(1) + ' ATP, from a theoretical maximum of 32.0.';
+        renderBreakdown(r);
       }
 
       ids.forEach((id) => el(id).addEventListener('input', update));
+      el('shuttle').addEventListener('change', update);
       el('reset').addEventListener('click', () => {
         ids.forEach((id) => { el(id).value = defaults[id]; });
+        el('shuttle').value = defaults.shuttle;
         update();
       });
 
       const presets = {
-        resting: { glucose: 5, oxygen: 100, hexokinase: 60, pfk: 50, pdh: 80, cs: 80 },
-        exercise: { glucose: 12, oxygen: 100, hexokinase: 140, pfk: 150, pdh: 140, cs: 140 },
-        hypoxia: { glucose: 10, oxygen: 8, hexokinase: 130, pfk: 150, pdh: 90, cs: 100 }
+        resting: { glucose: 5, oxygen: 100, hexokinase: 60, pfk: 50, pdh: 80, cs: 80, shuttle: 'malate' },
+        exercise: { glucose: 12, oxygen: 75, hexokinase: 150, pfk: 150, pdh: 110, cs: 120, shuttle: 'g3p' },
+        hypoxia: { glucose: 10, oxygen: 8, hexokinase: 130, pfk: 150, pdh: 90, cs: 100, shuttle: 'g3p' }
       };
       document.querySelectorAll('[data-preset]').forEach((btn) => {
         btn.addEventListener('click', () => {
           const p = presets[btn.getAttribute('data-preset')];
           ids.forEach((id) => { el(id).value = p[id]; });
+          el('shuttle').value = p.shuttle;
           update();
         });
       });

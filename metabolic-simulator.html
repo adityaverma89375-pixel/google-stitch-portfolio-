@@ -321,7 +321,7 @@ globalThis.tailwind.config = {
       function renderBreakdown(r) {
         const wrap = el('breakdown');
         wrap.innerHTML = '';
-        SOURCES.forEach((item) => addRow(wrap, item.label, item.value * r.oxidized, 15, false));
+        SOURCES.forEach((item, index) => addRow(wrap, item.label, index === 0 ? item.value : item.value * r.oxidized, 15, false));
         if (r.shuttleLoss > 0) addRow(wrap, 'Glycerol-3-phosphate shuttle', -r.shuttleLoss * r.oxidized, 15, true);
         addRow(wrap, 'Proton leak', -r.leak * r.oxidized, 15, true);
         addRow(wrap, 'ATP transport', -TRANSPORT_ATP * r.oxidized, 15, true);

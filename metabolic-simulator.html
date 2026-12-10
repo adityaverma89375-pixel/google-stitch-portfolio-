@@ -11,66 +11,27 @@ globalThis.tailwind.config = {
   theme: {
     extend: {
       colors: {
-        'backdrop-blue': '#7FA5CD',
-        'backdrop-periwinkle': '#A7BEDB',
         'light-primary': '#0C447B',
         'light-on-primary': '#FFFFFF',
         'light-primary-container': '#2E5C94',
-        'light-on-primary-container': '#FFFFFF',
         'light-secondary': '#505F77',
-        'light-on-secondary': '#FFFFFF',
         'light-secondary-container': '#D1E0FD',
-        'light-on-secondary-container': '#0C1C31',
         'light-tertiary': '#5F3C00',
-        'light-on-tertiary': '#FFFFFF',
         'light-tertiary-container': '#FFEEDD',
-        'light-on-tertiary-container': '#2A1800',
         'light-error': '#BA1A1A',
-        'light-on-error': '#FFFFFF',
         'light-background': '#F9F9FE',
         'light-on-background': '#1A1C1F',
         'light-surface': '#F9F9FE',
         'light-surface-container-lowest': '#FFFFFF',
         'light-surface-container-low': '#F3F3F8',
         'light-surface-container': '#EDEDF3',
-        'light-surface-container-high': '#E8E8ED',
         'light-on-surface': '#1A1C1F',
         'light-on-surface-variant': '#424750',
         'light-outline': '#737781',
         'light-outline-variant': '#C2C6D1',
-        'dark-primary': '#A5C8FF',
-        'dark-on-primary': '#00315E',
-        'dark-primary-container': '#2E5C94',
-        'dark-on-primary-container': '#BAD4FF',
-        'dark-secondary': '#B8C7E3',
-        'dark-on-secondary': '#223147',
-        'dark-secondary-container': '#3B4A61',
-        'dark-on-secondary-container': '#D4E3FF',
-        'dark-tertiary': '#F9BB67',
-        'dark-on-tertiary': '#452B00',
-        'dark-tertiary-container': '#7E5100',
-        'dark-on-tertiary-container': '#FFEEDD',
-        'dark-error': '#FFB4AB',
-        'dark-on-error': '#690005',
-        'dark-background': '#111317',
-        'dark-on-background': '#E2E2E7',
-        'dark-surface': '#111317',
-        'dark-surface-container-lowest': '#0C0E12',
-        'dark-surface-container-low': '#1A1C1F',
-        'dark-surface-container': '#1E2024',
-        'dark-surface-container-high': '#282A2E',
-        'dark-on-surface': '#E2E2E7',
-        'dark-on-surface-variant': '#C2C6D1',
-        'dark-outline': '#8C919B',
-        'dark-outline-variant': '#424750',
       },
       borderRadius: {
         'sm': '6px',
-        'DEFAULT': '12px',
-        'md': '12px',
-        'lg': '16px',
-        'xl': '24px',
-        'full': '9999px',
       },
       spacing: {
         'gutter-xs': '4px',
@@ -82,8 +43,6 @@ globalThis.tailwind.config = {
         'page-margin': '24px',
       },
       fontFamily: {
-        'display': ['"Gelasio"', 'sans-serif'],
-        'quote': ['"La Belle Aurore"', 'sans-serif'],
         'headline': ['"Gelasio"', 'sans-serif'],
         'title': ['"Lato"', 'sans-serif'],
         'body': ['"Lato"', 'sans-serif'],
@@ -91,35 +50,29 @@ globalThis.tailwind.config = {
         'mono': ['"Spline Sans Mono"', 'monospace'],
       },
       fontSize: {
-        'display-lg': ['52px', { lineHeight: '60px', letterSpacing: '0px', fontWeight: '600' }],
-        'display-md': ['40px', { lineHeight: '48px', letterSpacing: '0px', fontWeight: '600' }],
-        'headline-lg': ['30px', { lineHeight: '38px', letterSpacing: '0px', fontWeight: '600' }],
-        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
-        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '500' }],
-        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
-        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
-        'body-lg': ['17px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
-        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
-        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
-        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '700' }],
-        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
-        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'headline-lg': ['30px', { lineHeight: '38px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '32px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', fontWeight: '500' }],
+        'title-lg': ['20px', { lineHeight: '28px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', fontWeight: '700' }],
+        'body-lg': ['17px', { lineHeight: '28px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
       },
       transitionDuration: {
         'state-change': '150ms',
-        'surface-enter': '300ms',
-        'surface-exit': '180ms',
       },
       transitionTimingFunction: {
         'state-change': 'ease-out',
-        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
-        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
       },
     },
   },
 };
 </script>
-  <link href="https://fonts.googleapis.com/css2?family=Gelasio:wght@500;600&amp;family=La+Belle+Aurore&amp;family=Lato:wght@400;600;700&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Gelasio:wght@500;600&amp;family=Lato:wght@400;600;700&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
   <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
   <style>
@@ -131,7 +84,7 @@ globalThis.tailwind.config = {
       .js .reveal { opacity: 1 !important; filter: none !important; transition: none !important; }
     }
     .bg-waves { position: fixed; inset: 0; z-index: 0; pointer-events: none; background-image: url("_%20(5).jpeg"); background-size: cover; background-position: center; background-repeat: no-repeat; }
-    .bg-waves::after { content: ""; position: absolute; inset: 0; background: rgba(255, 255, 255, 0.5); }
+    .bg-waves::after { content: ""; position: absolute; inset: 0; background: rgba(255, 255, 255, 0.82); }
     a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid #0C447B !important; outline-offset: 3px !important; }
     input[type="range"] { accent-color: #0C447B; width: 100%; }
     .bar { transition: width 0.4s cubic-bezier(0.2, 0, 0, 1); }
@@ -143,171 +96,135 @@ globalThis.tailwind.config = {
   <div aria-hidden="true" class="bg-waves"></div>
 
   <div class="relative z-10 min-h-screen flex flex-col">
-    <main id="top" class="w-full max-w-5xl mx-auto px-page-margin py-section flex flex-col gap-section">
+    <main id="top" class="w-full max-w-2xl mx-auto px-page-margin py-section flex flex-col gap-section">
 
       <header class="reveal flex flex-col gap-gutter-sm">
         <a href="/" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change w-fit">
           <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
           <span>Portfolio</span>
         </a>
-        <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Systems biology</span>
-        <h1 class="font-headline text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">Metabolic Pathway Simulator</h1>
-        <p class="font-body text-body-lg text-light-on-surface-variant text-pretty max-w-prose" data-design-text-token="body-lg">
-          Step through glycolysis, pyruvate oxidation and the Krebs cycle with Michaelis-Menten kinetics. Set substrate, oxygen and enzyme activity, then read the flux, the ATP yield and the lactate share.
+        <h1 class="font-headline text-headline-lg-mobile sm:text-headline-lg text-light-on-surface text-balance">Metabolic Pathway Simulator</h1>
+        <p class="font-body text-body-lg text-light-on-surface-variant text-pretty">
+          Set the substrate, the oxygen level and the enzyme activity. The page computes glycolysis, pyruvate oxidation, the Krebs cycle, the ATP yield and the lactate share with Michaelis-Menten kinetics.
         </p>
       </header>
 
-      <section class="reveal grid gap-gutter-lg lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)] items-start">
+      <section class="reveal flex flex-col gap-gutter-lg">
+        <h2 class="font-title text-title-lg text-light-on-surface">Inputs</h2>
 
-        <div class="rounded-lg border border-light-outline-variant bg-white/60 backdrop-blur-xl p-gutter-lg flex flex-col gap-gutter-lg">
-          <div class="flex items-center justify-between">
-            <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Inputs</h2>
-            <button id="reset" type="button" class="font-label text-label-sm text-light-primary hover:underline">Reset</button>
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="flex items-baseline justify-between gap-gutter-sm">
+            <label for="glucose" class="font-body text-body-md text-light-on-surface">Glucose</label>
+            <output id="glucose-out" for="glucose" class="font-mono text-mono-sm text-light-on-surface-variant">8 mM</output>
           </div>
-
-          <div class="flex flex-col gap-gutter-xs">
-            <div class="flex items-baseline justify-between gap-gutter-sm">
-              <label for="glucose" class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Glucose</label>
-              <output id="glucose-out" for="glucose" class="font-mono text-mono-sm text-light-on-surface-variant">8 mM</output>
-            </div>
-            <input id="glucose" type="range" min="1" max="20" step="1" value="8">
-          </div>
-
-          <div class="flex flex-col gap-gutter-xs">
-            <div class="flex items-baseline justify-between gap-gutter-sm">
-              <label for="oxygen" class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Oxygen</label>
-              <output id="oxygen-out" for="oxygen" class="font-mono text-mono-sm text-light-on-surface-variant">100%</output>
-            </div>
-            <input id="oxygen" type="range" min="0" max="100" step="1" value="100">
-          </div>
-
-          <div class="flex flex-col gap-gutter-xs">
-            <div class="flex items-baseline justify-between gap-gutter-sm">
-              <label for="hexokinase" class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Hexokinase</label>
-              <output id="hexokinase-out" for="hexokinase" class="font-mono text-mono-sm text-light-on-surface-variant">100%</output>
-            </div>
-            <input id="hexokinase" type="range" min="10" max="150" step="5" value="100">
-          </div>
-
-          <div class="flex flex-col gap-gutter-xs">
-            <div class="flex items-baseline justify-between gap-gutter-sm">
-              <label for="pfk" class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">PFK-1</label>
-              <output id="pfk-out" for="pfk" class="font-mono text-mono-sm text-light-on-surface-variant">100%</output>
-            </div>
-            <input id="pfk" type="range" min="10" max="150" step="5" value="100">
-          </div>
-
-          <div class="flex flex-col gap-gutter-xs">
-            <div class="flex items-baseline justify-between gap-gutter-sm">
-              <label for="pdh" class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Pyruvate dehydrogenase</label>
-              <output id="pdh-out" for="pdh" class="font-mono text-mono-sm text-light-on-surface-variant">100%</output>
-            </div>
-            <input id="pdh" type="range" min="10" max="150" step="5" value="100">
-          </div>
-
-          <div class="flex flex-col gap-gutter-xs">
-            <div class="flex items-baseline justify-between gap-gutter-sm">
-              <label for="cs" class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Citrate synthase</label>
-              <output id="cs-out" for="cs" class="font-mono text-mono-sm text-light-on-surface-variant">100%</output>
-            </div>
-            <input id="cs" type="range" min="10" max="150" step="5" value="100">
-          </div>
-
-          <div class="flex flex-col gap-gutter-sm pt-gutter-xs border-t border-light-outline-variant">
-            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Presets</span>
-            <div class="flex flex-wrap gap-gutter-sm">
-              <button type="button" data-preset="resting" class="px-gutter-md py-gutter-sm rounded-sm border border-light-outline-variant font-label text-label-sm text-light-primary hover:bg-light-secondary-container transition-colors duration-state-change">Resting cell</button>
-              <button type="button" data-preset="exercise" class="px-gutter-md py-gutter-sm rounded-sm border border-light-outline-variant font-label text-label-sm text-light-primary hover:bg-light-secondary-container transition-colors duration-state-change">Exercise</button>
-              <button type="button" data-preset="hypoxia" class="px-gutter-md py-gutter-sm rounded-sm border border-light-outline-variant font-label text-label-sm text-light-primary hover:bg-light-secondary-container transition-colors duration-state-change">Hypoxia</button>
-            </div>
-          </div>
+          <input id="glucose" type="range" min="1" max="20" step="1" value="8">
         </div>
 
-        <div class="flex flex-col gap-gutter-lg">
-
-          <div class="grid grid-cols-2 gap-gutter-md">
-            <div class="rounded-lg border border-light-outline-variant bg-white/60 backdrop-blur-xl p-gutter-md flex flex-col gap-gutter-xs">
-              <span class="font-label text-label-sm text-light-on-surface-variant">Glycolytic flux</span>
-              <span id="m-glyc" class="font-headline text-headline-md text-light-primary">80%</span>
-              <span class="font-body text-body-sm text-light-on-surface-variant">of maximal rate</span>
-            </div>
-            <div class="rounded-lg border border-light-outline-variant bg-white/60 backdrop-blur-xl p-gutter-md flex flex-col gap-gutter-xs">
-              <span class="font-label text-label-sm text-light-on-surface-variant">Krebs flux</span>
-              <span id="m-krebs" class="font-headline text-headline-md text-light-primary">80%</span>
-              <span class="font-body text-body-sm text-light-on-surface-variant">of maximal rate</span>
-            </div>
-            <div class="rounded-lg border border-light-outline-variant bg-white/60 backdrop-blur-xl p-gutter-md flex flex-col gap-gutter-xs">
-              <span class="font-label text-label-sm text-light-on-surface-variant">ATP per glucose</span>
-              <span id="m-atp" class="font-headline text-headline-md text-light-primary">32.0</span>
-              <span class="font-body text-body-sm text-light-on-surface-variant">mol ATP / mol glucose</span>
-            </div>
-            <div class="rounded-lg border border-light-outline-variant bg-white/60 backdrop-blur-xl p-gutter-md flex flex-col gap-gutter-xs">
-              <span class="font-label text-label-sm text-light-on-surface-variant">Lactate share</span>
-              <span id="m-lactate" class="font-headline text-headline-md text-light-primary">3%</span>
-              <span class="font-body text-body-sm text-light-on-surface-variant">of pyruvate to lactate</span>
-            </div>
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="flex items-baseline justify-between gap-gutter-sm">
+            <label for="oxygen" class="font-body text-body-md text-light-on-surface">Oxygen</label>
+            <output id="oxygen-out" for="oxygen" class="font-mono text-mono-sm text-light-on-surface-variant">100%</output>
           </div>
+          <input id="oxygen" type="range" min="0" max="100" step="1" value="100">
+        </div>
 
-          <div class="rounded-lg border border-light-outline-variant bg-white/60 backdrop-blur-xl p-gutter-lg flex flex-col gap-gutter-md">
-            <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Pathway flux</h2>
-            <svg viewBox="0 0 620 150" class="w-full h-auto" role="img" aria-label="Pathway diagram with flux widths">
-              <defs>
-                <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                  <path d="M 0 0 L 10 5 L 0 10 z" fill="#0C447B"></path>
-                </marker>
-              </defs>
-              <g stroke="#0C447B" fill="none" stroke-linecap="round" marker-end="url(#arrow)">
-                <path id="p1" d="M 96 75 L 196 75" stroke-width="6"></path>
-                <path id="p2" d="M 268 75 L 368 75" stroke-width="6"></path>
-                <path id="p3" d="M 440 75 L 520 75" stroke-width="6"></path>
-              </g>
-              <g font-family="Lato, sans-serif" font-size="12" fill="#1A1C1F" text-anchor="middle">
-                <circle cx="64" cy="75" r="32" fill="#FFFFFF" stroke="#C2C6D1"></circle>
-                <text x="64" y="79">Glucose</text>
-                <circle cx="232" cy="75" r="36" fill="#FFFFFF" stroke="#C2C6D1"></circle>
-                <text x="232" y="73">Pyruvate</text>
-                <text x="232" y="88" font-size="10" fill="#424750" id="pyr-label">2x</text>
-                <circle cx="404" cy="75" r="36" fill="#FFFFFF" stroke="#C2C6D1"></circle>
-                <text x="404" y="73">Acetyl-CoA</text>
-                <text x="404" y="88" font-size="10" fill="#424750" id="acc-label">2x</text>
-                <circle cx="552" cy="75" r="34" fill="#FFFFFF" stroke="#C2C6D1"></circle>
-                <text x="552" y="73">Citrate</text>
-                <text x="552" y="88" font-size="10" fill="#424750">Krebs</text>
-              </g>
-            </svg>
-            <div class="grid grid-cols-3 gap-gutter-md">
-              <div class="flex flex-col gap-gutter-xs">
-                <span class="font-label text-label-sm text-light-on-surface-variant">Glycolysis</span>
-                <div class="h-2 rounded-full bg-light-surface-container overflow-hidden"><div id="bar-glyc" class="bar h-full bg-light-primary" style="width:80%"></div></div>
-              </div>
-              <div class="flex flex-col gap-gutter-xs">
-                <span class="font-label text-label-sm text-light-on-surface-variant">Pyruvate oxidation</span>
-                <div class="h-2 rounded-full bg-light-surface-container overflow-hidden"><div id="bar-pdh" class="bar h-full bg-light-primary" style="width:78%"></div></div>
-              </div>
-              <div class="flex flex-col gap-gutter-xs">
-                <span class="font-label text-label-sm text-light-on-surface-variant">Krebs cycle</span>
-                <div class="h-2 rounded-full bg-light-surface-container overflow-hidden"><div id="bar-krebs" class="bar h-full bg-light-primary" style="width:80%"></div></div>
-              </div>
-            </div>
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="flex items-baseline justify-between gap-gutter-sm">
+            <label for="hexokinase" class="font-body text-body-md text-light-on-surface">Hexokinase activity</label>
+            <output id="hexokinase-out" for="hexokinase" class="font-mono text-mono-sm text-light-on-surface-variant">100%</output>
           </div>
+          <input id="hexokinase" type="range" min="10" max="150" step="5" value="100">
+        </div>
 
-          <div class="rounded-lg border border-light-outline-variant bg-white/60 backdrop-blur-xl p-gutter-lg flex flex-col gap-gutter-md">
-            <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">ATP yield per glucose</h2>
-            <div id="breakdown" class="flex flex-col gap-gutter-sm"></div>
-            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
-              Accounting: 2 ATP from glycolysis, 2 NADH from glycolysis, 2 NADH from pyruvate oxidation, 6 NADH and 2 FADH<sub>2</sub> from the Krebs cycle, and 2 GTP. NADH counts as 2.5 ATP and FADH<sub>2</sub> as 1.5 ATP. The maximum is 32 ATP per glucose.
-            </p>
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="flex items-baseline justify-between gap-gutter-sm">
+            <label for="pfk" class="font-body text-body-md text-light-on-surface">PFK-1 activity</label>
+            <output id="pfk-out" for="pfk" class="font-mono text-mono-sm text-light-on-surface-variant">100%</output>
           </div>
+          <input id="pfk" type="range" min="10" max="150" step="5" value="100">
+        </div>
 
-          <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
-            This page is a teaching model. It uses Michaelis-Menten saturation, a fixed oxygen half-saturation of 3%, and enzyme activity as a linear multiplier. It does not model compartment pools, allosteric details or gene expression.
-          </p>
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="flex items-baseline justify-between gap-gutter-sm">
+            <label for="pdh" class="font-body text-body-md text-light-on-surface">Pyruvate dehydrogenase activity</label>
+            <output id="pdh-out" for="pdh" class="font-mono text-mono-sm text-light-on-surface-variant">100%</output>
+          </div>
+          <input id="pdh" type="range" min="10" max="150" step="5" value="100">
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="flex items-baseline justify-between gap-gutter-sm">
+            <label for="cs" class="font-body text-body-md text-light-on-surface">Citrate synthase activity</label>
+            <output id="cs-out" for="cs" class="font-mono text-mono-sm text-light-on-surface-variant">100%</output>
+          </div>
+          <input id="cs" type="range" min="10" max="150" step="5" value="100">
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-md font-label text-label-lg">
+          <span class="text-light-on-surface-variant">Try</span>
+          <button type="button" data-preset="resting" class="text-light-primary hover:underline">Resting cell</button>
+          <button type="button" data-preset="exercise" class="text-light-primary hover:underline">Exercise</button>
+          <button type="button" data-preset="hypoxia" class="text-light-primary hover:underline">Hypoxia</button>
+          <button id="reset" type="button" class="text-light-on-surface-variant hover:text-light-primary">Reset</button>
         </div>
       </section>
 
-      <div class="pt-gutter-lg">
+      <section class="reveal flex flex-col gap-gutter-lg">
+        <h2 class="font-title text-title-lg text-light-on-surface">Result</h2>
+
+        <dl class="grid grid-cols-2 gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <dt class="font-body text-body-sm text-light-on-surface-variant">Glycolytic flux</dt>
+            <dd id="m-glyc" class="font-headline text-headline-md text-light-primary">100%</dd>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <dt class="font-body text-body-sm text-light-on-surface-variant">Krebs flux</dt>
+            <dd id="m-krebs" class="font-headline text-headline-md text-light-primary">97%</dd>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <dt class="font-body text-body-sm text-light-on-surface-variant">ATP per glucose</dt>
+            <dd id="m-atp" class="font-headline text-headline-md text-light-primary">31.1</dd>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <dt class="font-body text-body-sm text-light-on-surface-variant">Lactate share</dt>
+            <dd id="m-lactate" class="font-headline text-headline-md text-light-primary">3%</dd>
+          </div>
+        </dl>
+
+        <div class="flex flex-col gap-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <span class="font-body text-body-sm text-light-on-surface-variant w-32 shrink-0">Glycolysis</span>
+            <div class="h-1 flex-1 bg-light-surface-container overflow-hidden"><div id="bar-glyc" class="bar h-full bg-light-primary" style="width:100%"></div></div>
+            <span id="v-glyc" class="font-mono text-mono-sm text-light-on-surface w-12 text-right">100%</span>
+          </div>
+          <div class="flex items-center gap-gutter-md">
+            <span class="font-body text-body-sm text-light-on-surface-variant w-32 shrink-0">Pyruvate oxidation</span>
+            <div class="h-1 flex-1 bg-light-surface-container overflow-hidden"><div id="bar-pdh" class="bar h-full bg-light-primary" style="width:97%"></div></div>
+            <span id="v-pdh" class="font-mono text-mono-sm text-light-on-surface w-12 text-right">97%</span>
+          </div>
+          <div class="flex items-center gap-gutter-md">
+            <span class="font-body text-body-sm text-light-on-surface-variant w-32 shrink-0">Krebs cycle</span>
+            <div class="h-1 flex-1 bg-light-surface-container overflow-hidden"><div id="bar-krebs" class="bar h-full bg-light-primary" style="width:97%"></div></div>
+            <span id="v-krebs" class="font-mono text-mono-sm text-light-on-surface w-12 text-right">97%</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="reveal flex flex-col gap-gutter-lg">
+        <h2 class="font-title text-title-lg text-light-on-surface">ATP per glucose</h2>
+        <div id="breakdown" class="flex flex-col gap-gutter-md"></div>
+        <p class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+          Two ATP come from glycolysis, two from the Krebs cycle as GTP. NADH counts as 2.5 ATP and FADH2 as 1.5 ATP. The maximum is 32 ATP per glucose.
+        </p>
+      </section>
+
+      <p class="reveal font-body text-body-sm text-light-on-surface-variant text-pretty">
+        This page is a teaching model. It uses Michaelis-Menten saturation, a fixed oxygen half-saturation of 3% and enzyme activity as a linear multiplier. It does not model compartments, allosteric detail or gene expression.
+      </p>
+
+      <div>
         <a href="/" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-primary hover:underline">
-          <span data-design-text-token="label-lg">Back to portfolio</span>
+          <span>Back to portfolio</span>
           <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
         </a>
       </div>
@@ -321,17 +238,16 @@ globalThis.tailwind.config = {
       const KM_GLUCOSE = 2;
       const KM_OXYGEN = 3;
       const ATPS = [
-        { label: 'Glycolysis substrate-level', value: 2 },
-        { label: 'Glycolysis NADH', value: 5 },
-        { label: 'Pyruvate oxidation NADH', value: 5 },
-        { label: 'Krebs NADH', value: 15 },
-        { label: 'Krebs FADH2', value: 3 },
-        { label: 'Krebs GTP', value: 2 }
+        { label: 'Glycolysis, substrate level', value: 2 },
+        { label: 'Glycolysis, NADH', value: 5 },
+        { label: 'Pyruvate oxidation, NADH', value: 5 },
+        { label: 'Krebs cycle, NADH', value: 15 },
+        { label: 'Krebs cycle, FADH2', value: 3 },
+        { label: 'Krebs cycle, GTP', value: 2 }
       ];
 
       const el = (id) => document.getElementById(id);
       const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
-      const fmt = (v, d) => v.toFixed(d);
 
       function read() {
         const v = {};
@@ -349,8 +265,7 @@ globalThis.tailwind.config = {
         const krebsPct = clamp(glycolyticPct * aerobic, 0, 100);
         const atpPerGlucose = 2 + 30 * aerobic;
         const lactateShare = (1 - aerobic) * 100;
-        const atpOutputPct = (glycolytic / 0.8) * (atpPerGlucose / 32) * 100;
-        return { glycolyticPct, pyruvateOx, krebsPct, atpPerGlucose, lactateShare, atpOutputPct, aerobic };
+        return { glycolyticPct, pyruvateOx, krebsPct, atpPerGlucose, lactateShare, aerobic };
       }
 
       function renderBreakdown(aerobic) {
@@ -361,26 +276,22 @@ globalThis.tailwind.config = {
           const row = document.createElement('div');
           row.className = 'flex items-center gap-gutter-md';
           const label = document.createElement('span');
-          label.className = 'font-body text-body-sm text-light-on-surface-variant w-40 sm:w-52 shrink-0';
+          label.className = 'font-body text-body-sm text-light-on-surface-variant w-40 sm:w-48 shrink-0';
           label.textContent = item.label;
           const track = document.createElement('div');
-          track.className = 'h-2 flex-1 rounded-full bg-light-surface-container overflow-hidden';
+          track.className = 'h-1 flex-1 bg-light-surface-container overflow-hidden';
           const fill = document.createElement('div');
           fill.className = 'bar h-full bg-light-primary';
           fill.style.width = Math.round((shown / 15) * 100) + '%';
           track.appendChild(fill);
           const value = document.createElement('span');
           value.className = 'font-mono text-mono-sm text-light-on-surface w-20 text-right shrink-0 whitespace-nowrap';
-          value.textContent = fmt(shown, 1) + ' ATP';
+          value.textContent = shown.toFixed(1) + ' ATP';
           row.appendChild(label);
           row.appendChild(track);
           row.appendChild(value);
           wrap.appendChild(row);
         });
-      }
-
-      function setStroke(id, pct) {
-        el(id).setAttribute('stroke-width', (2 + (pct / 100) * 8).toFixed(1));
       }
 
       function update() {
@@ -395,16 +306,15 @@ globalThis.tailwind.config = {
 
         el('m-glyc').textContent = Math.round(r.glycolyticPct) + '%';
         el('m-krebs').textContent = Math.round(r.krebsPct) + '%';
-        el('m-atp').textContent = fmt(r.atpPerGlucose, 1);
+        el('m-atp').textContent = r.atpPerGlucose.toFixed(1);
         el('m-lactate').textContent = Math.round(r.lactateShare) + '%';
 
         el('bar-glyc').style.width = r.glycolyticPct + '%';
         el('bar-pdh').style.width = r.pyruvateOx + '%';
         el('bar-krebs').style.width = r.krebsPct + '%';
-
-        setStroke('p1', r.glycolyticPct);
-        setStroke('p2', r.pyruvateOx);
-        setStroke('p3', r.krebsPct);
+        el('v-glyc').textContent = Math.round(r.glycolyticPct) + '%';
+        el('v-pdh').textContent = Math.round(r.pyruvateOx) + '%';
+        el('v-krebs').textContent = Math.round(r.krebsPct) + '%';
 
         renderBreakdown(r.aerobic);
       }
